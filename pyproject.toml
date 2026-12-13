@@ -1,0 +1,23 @@
+[project]
+name = "blendsock"
+version = "0.1.0"
+description = "MCP server that lets Claude Code drive a running Blender session"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp==2.3.0",
+]
+
+[project.scripts]
+blendsock = "blendsock.server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
